@@ -27,20 +27,31 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-          cache: gradle
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
 
+      - name: Extract Android project
+        run: |
+          unzip -q orion-v2-updated-2.zip -d extracted
+          mv extracted/orion_v2_src "ai agent v2"
+
       - name: Build APK
+        working-directory: ai agent v2
         run: gradle --no-daemon assembleDebug
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: orion-debug-apk
-          path: build/outputs/apk/debug/*.apk
+          path: "ai agent v2/build/outputs/apk/debug/*.apk"
           if-no-files-found: error
           retention-days: 14
