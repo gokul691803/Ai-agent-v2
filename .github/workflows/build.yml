@@ -43,7 +43,7 @@ jobs:
 
       - name: Extract Android project
         run: |
-          unzip -q orion-v2-updated-2.zip -d extracted
+          unzip -q orion-v2.5.zip -d extracted
           mv extracted/orion_v2_src "ai agent v2"
 
       - name: Build APK
